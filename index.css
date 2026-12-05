@@ -323,7 +323,7 @@ section.about,
     box-shadow: var(--shadow);
 }
 
-.about-page > .about-banner {
+.about-page main > .about-banner {
     display: block;
     width: min(100% - 48px, 1200px);
     max-height: 420px;
@@ -358,6 +358,7 @@ section.about,
     letter-spacing: 0.16em;
 }
 
+.about-content h1,
 .about-content h2 {
     display: block;
     margin-bottom: 16px;
@@ -365,10 +366,12 @@ section.about,
     line-height: 1.12;
 }
 
+.about-content h1 span,
 .about-content h2 span {
     color: var(--gold);
 }
 
+.about-content h1::after,
 .about-content h2::after {
     display: none;
 }
@@ -421,7 +424,12 @@ section.about,
     font-size: 1.8rem;
 }
 
-h2 {
+h2,
+.about-content h1,
+.token h1,
+.team h1,
+.vision-mission h1,
+.contact h1 {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -433,7 +441,12 @@ h2 {
     letter-spacing: -0.025em;
 }
 
-h2::after {
+h2::after,
+.about-content h1::after,
+.token h1::after,
+.team h1::after,
+.vision-mission h1::after,
+.contact h1::after {
     width: 38px;
     height: 2px;
     border-radius: 999px;
@@ -441,11 +454,32 @@ h2::after {
     content: "";
 }
 
-h3 {
+.about-content h1 {
+    display: block;
+    margin-top: 0.83em;
+    margin-bottom: 16px;
+}
+
+h3,
+.about-card h2,
+.team-member h2 {
     margin-bottom: 8px;
     color: var(--gold-light);
     font-size: 1.12rem;
     line-height: 1.35;
+    letter-spacing: normal;
+}
+
+.about-card h2,
+.team-member h2 {
+    display: block;
+    margin-top: 1em;
+    font-weight: 700;
+}
+
+.about-card h2::after,
+.team-member h2::after {
+    display: none;
 }
 
 p,
@@ -641,7 +675,7 @@ li {
         max-width: none;
     }
 
-    .about-page > .about-banner {
+    .about-page main > .about-banner {
         width: min(100% - 36px, 1200px);
         max-height: 300px;
     }
@@ -656,12 +690,14 @@ li {
     margin: 0 auto;
 }
 
+.token h1,
 .token h2 {
     justify-content: center;
     margin: 15px 0;
     font-size: clamp(2rem, 4vw, 3rem);
 }
 
+.token h1 span,
 .token h2 span {
     color: var(--gold);
 }
@@ -692,11 +728,20 @@ li {
     transform: translateY(-4px);
 }
 
-.token-item span {
+.token-item span,
+.token-item h2 {
     display: block;
     margin-bottom: 12px;
+    margin-top: 0;
     color: var(--muted);
     font-size: 0.875rem;
+    font-weight: 400;
+    line-height: inherit;
+    letter-spacing: normal;
+}
+
+.token-item h2::after {
+    display: none;
 }
 
 .token-item h3 {
@@ -724,6 +769,7 @@ li {
     margin: 0 auto;
 }
 
+.team h1,
 .team h2 {
     justify-content: center;
     margin: 15px 0;
@@ -761,12 +807,14 @@ li {
     letter-spacing: 3px;
 }
 
+.vision-mission h1,
 .vision-mission h2 {
     text-align: center;
     font-size: clamp(32px, 4vw, 48px);
     margin: 15px 0 45px;
 }
 
+.vision-mission h1 span,
 .vision-mission h2 span {
     color: #d4af37;
 }
@@ -790,11 +838,23 @@ li {
     box-shadow: 0 10px 30px rgba(212, 175, 55, 0.08);
 }
 
+.vision-card h2,
+.mission-card h2,
 .vision-card h3,
 .mission-card h3 {
+    display: block;
     color: #d4af37;
     font-size: 24px;
+    font-weight: 700;
+    margin-top: 1em;
     margin-bottom: 20px;
+    line-height: 1.35;
+    letter-spacing: normal;
+}
+
+.vision-card h2::after,
+.mission-card h2::after {
+    display: none;
 }
 
 .vision-card p {
@@ -846,11 +906,13 @@ li {
     letter-spacing: 3px;
 }
 
+.contact h1,
 .contact h2 {
     font-size: clamp(32px, 4vw, 48px);
     margin: 15px 0;
 }
 
+.contact h1 span,
 .contact h2 span {
     color: #d4af37;
 }
@@ -905,9 +967,20 @@ li {
 
 /* CARD TEXT */
 
+.contact-card h2,
 .contact-card h3 {
+    display: block;
+    color: var(--gold-light);
     font-size: 21px;
+    font-weight: 700;
+    margin-top: 1em;
     margin-bottom: 12px;
+    line-height: 1.35;
+    letter-spacing: normal;
+}
+
+.contact-card h2::after {
+    display: none;
 }
 
 .contact-card p {
@@ -946,6 +1019,7 @@ li {
         padding: 70px 6%;
     }
 
+    .vision-mission h1,
     .vision-mission h2 {
         margin-bottom: 30px;
     }
@@ -955,6 +1029,8 @@ li {
         padding: 22px;
     }
 
+    .vision-card h2,
+    .mission-card h2,
     .vision-card h3,
     .mission-card h3 {
         font-size: 21px;
@@ -1029,7 +1105,12 @@ li {
         gap: 10px;
     }
 
-    h2::after {
+    h2::after,
+    .about-content h1::after,
+    .token h1::after,
+    .team h1::after,
+    .vision-mission h1::after,
+    .contact h1::after {
         width: 28px;
     }
 }
