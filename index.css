@@ -122,13 +122,62 @@ header {
 }
 
 .menu a:hover,
-.menu a:focus-visible {
+.menu a:focus-visible,
+.menu a[aria-current="page"] {
     color: var(--gold-light);
 }
 
 .menu a:hover::after,
-.menu a:focus-visible::after {
+.menu a:focus-visible::after,
+.menu a[aria-current="page"]::after {
     transform: scaleX(1);
+}
+
+header.is-scrolled {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.js-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.js-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.back-to-top {
+    position: fixed;
+    z-index: 1100;
+    right: 24px;
+    bottom: 24px;
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(16, 20, 22, 0.92);
+    color: var(--gold-light);
+    font: inherit;
+    font-size: 1.35rem;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: rgba(229, 189, 98, 0.18);
 }
 
 section {
@@ -996,5 +1045,10 @@ li {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+    }
+
+    .js-reveal {
+        opacity: 1;
+        transform: none;
     }
 }
