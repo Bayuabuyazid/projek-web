@@ -1055,6 +1055,23 @@ li {
     }
 }
 
+@media (max-width: 600px) {
+    .contact h1,
+    .vision-mission h1,
+    .token h1 {
+        display: block;
+        text-align: center;
+        text-wrap: balance;
+    }
+
+    .contact h1::after,
+    .vision-mission h1::after,
+    .token h1::after {
+        display: block;
+        margin: 12px auto 0;
+    }
+}
+
 
 @media (max-width: 520px) {
     html {
